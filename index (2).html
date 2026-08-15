@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imen Ferchichi — Data & Software Engineer</title>
+<meta name="description" content="Portfolio d'Imen Ferchichi — Data Engineer, Software Engineer & IT Support Specialist">
+<style>
+  :root{
+    --bg:#f7f8fb;
+    --bg-alt:#ffffff;
+    --text:#1a2233;
+    --text-soft:#5b6478;
+    --accent:#0f766e;
+    --accent-soft:#0f766e1a;
+    --accent-2:#7c3aed;
+    --border:#e4e7ee;
+    --card-shadow:0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+    --radius:14px;
+    --maxw:1040px;
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b1120;
+    --bg-alt:#121a2e;
+    --text:#e8ecf6;
+    --text-soft:#94a1bd;
+    --accent:#2dd4bf;
+    --accent-soft:#2dd4bf22;
+    --accent-2:#a78bfa;
+    --border:#22304d;
+    --card-shadow:0 1px 3px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.25);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b1120;
+      --bg-alt:#121a2e;
+      --text:#e8ecf6;
+      --text-soft:#94a1bd;
+      --accent:#2dd4bf;
+      --accent-soft:#2dd4bf22;
+      --accent-2:#a78bfa;
+      --border:#22304d;
+      --card-shadow:0 1px 3px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.55;
+    transition:background .3s ease, color .3s ease;
+    overflow-x:hidden;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .brand{font-weight:800; font-size:1.05rem; letter-spacing:.2px;}
+  .brand span{color:var(--accent);}
+  .nav-links{display:flex; gap:28px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    font-size:.92rem; font-weight:600; text-decoration:none; color:var(--text-soft);
+    padding:6px 2px; border-bottom:2px solid transparent; transition:.2s;
+  }
+  .nav-links a:hover{color:var(--text); border-color:var(--accent);}
+  .nav-right{display:flex; align-items:center; gap:12px;}
+  .theme-btn{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--border);
+    background:var(--bg-alt); color:var(--text); cursor:pointer;
+    display:flex; align-items:center; justify-content:center; transition:.2s;
+  }
+  .theme-btn:hover{border-color:var(--accent);}
+  .theme-btn svg{width:18px; height:18px;}
+  .icon-sun{display:none;}
+  :root[data-theme="dark"] .icon-moon{display:none;}
+  :root[data-theme="dark"] .icon-sun{display:block;}
+  .burger{display:none; background:none; border:none; cursor:pointer; color:var(--text);}
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:96px 0 72px; position:relative;}
+  header.hero::before{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:
+      radial-gradient(600px 300px at 15% 0%, var(--accent-soft), transparent 60%),
+      radial-gradient(500px 260px at 90% 10%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 60%);
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.8rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft);
+    padding:6px 14px; border-radius:999px; margin-bottom:22px;
+  }
+  .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.3;}}
+  h1.name{font-size:clamp(2.2rem,5vw,3.4rem); font-weight:800; margin:0 0 10px; letter-spacing:-.02em;}
+  .role-line{
+    font-size:clamp(1.1rem,2.4vw,1.5rem); font-weight:600; color:var(--text-soft); margin:0 0 22px;
+    height:1.6em; display:flex; align-items:center;
+  }
+  .role-line #role-word{color:var(--accent); border-right:2px solid var(--accent); padding-right:4px; margin-left:8px;}
+  .hero-desc{max-width:640px; color:var(--text-soft); font-size:1.02rem; margin-bottom:32px;}
+  .cta-row{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:34px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 22px; border-radius:10px; font-weight:700; font-size:.92rem;
+    text-decoration:none; border:1px solid transparent; cursor:pointer; transition:.2s;
+  }
+  .btn-primary{background:var(--accent); color:#04201c;}
+  :root[data-theme="dark"] .btn-primary, :root:not([data-theme="light"]) .btn-primary{color:#04201c;}
+  .btn-primary:hover{filter:brightness(1.08); transform:translateY(-1px);}
+  .btn-ghost{background:var(--bg-alt); color:var(--text); border-color:var(--border);}
+  .btn-ghost:hover{border-color:var(--accent); transform:translateY(-1px);}
+  .social-row{display:flex; gap:12px;}
+  .social-btn{
+    width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:var(--bg-alt); border:1px solid var(--border); transition:.2s;
+  }
+  .social-btn:hover{border-color:var(--accent); color:var(--accent); transform:translateY(-2px);}
+  .social-btn svg{width:19px; height:19px;}
+
+  /* ---------- SECTION shell ---------- */
+  section{padding:64px 0;}
+  .section-head{margin-bottom:36px;}
+  .section-tag{
+    font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--accent); margin-bottom:8px; display:block;
+  }
+  h2.section-title{font-size:clamp(1.5rem,3vw,2rem); font-weight:800; margin:0;}
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:start;}
+  .about-text p{color:var(--text-soft); font-size:1rem;}
+  .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .stat-card{
+    background:var(--bg-alt); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px; box-shadow:var(--card-shadow);
+  }
+  .stat-card .num{font-size:1.5rem; font-weight:800; color:var(--accent);}
+  .stat-card .lbl{font-size:.82rem; color:var(--text-soft); margin-top:2px;}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px;}
+  .skill-card{
+    background:var(--bg-alt); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px; box-shadow:var(--card-shadow); transition:.25s;
+  }
+  .skill-card:hover{transform:translateY(-3px); border-color:var(--accent);}
+  .skill-card h3{margin:0 0 12px; font-size:1rem; display:flex; align-items:center; gap:8px;}
+  .skill-card h3 .ic{color:var(--accent);}
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    background:var(--accent-soft); color:var(--accent); font-size:.78rem; font-weight:700;
+    padding:5px 11px; border-radius:999px;
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{position:relative; margin-left:8px; padding-left:28px; border-left:2px solid var(--border);}
+  .tl-item{position:relative; padding-bottom:34px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:""; position:absolute; left:-35px; top:4px;
+    width:14px; height:14px; border-radius:50%; background:var(--bg);
+    border:3px solid var(--accent);
+  }
+  .tl-card{background:var(--bg-alt); border:1px solid var(--border); border-radius:var(--radius); padding:20px 22px; box-shadow:var(--card-shadow);}
+  .tl-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px;}
+  .tl-top h3{margin:0; font-size:1.05rem;}
+  .tl-date{font-size:.8rem; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:3px 10px; border-radius:999px; white-space:nowrap;}
+  .tl-org{color:var(--text-soft); font-size:.9rem; font-style:italic; margin-bottom:10px;}
+  .tl-card ul{margin:0; padding-left:18px; color:var(--text-soft); font-size:.92rem;}
+  .tl-card li{margin-bottom:4px;}
+  .tag-badge{
+    display:inline-block; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+    color:var(--accent-2); background:color-mix(in srgb, var(--accent-2) 14%, transparent);
+    padding:3px 9px; border-radius:6px; margin-bottom:10px;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .projects-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;}
+  .project-card{
+    background:var(--bg-alt); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px; box-shadow:var(--card-shadow); transition:.25s; display:flex; flex-direction:column; gap:10px;
+  }
+  .project-card:hover{transform:translateY(-4px); border-color:var(--accent);}
+  .project-card h3{margin:0; font-size:1.02rem;}
+  .project-card p{margin:0; color:var(--text-soft); font-size:.88rem; flex-grow:1;}
+
+  /* ---------- EDUCATION / CERTS ---------- */
+  .edu-list{display:flex; flex-direction:column; gap:16px;}
+  .edu-item{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--bg-alt); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px 22px; box-shadow:var(--card-shadow);
+  }
+  .edu-item h3{margin:0 0 4px; font-size:.98rem;}
+  .edu-item p{margin:0; color:var(--text-soft); font-size:.86rem;}
+  .edu-date{font-size:.8rem; font-weight:700; color:var(--text-soft); white-space:nowrap;}
+
+  .cert-row{display:flex; flex-wrap:wrap; gap:12px;}
+  .cert-chip{
+    background:var(--bg-alt); border:1px solid var(--border); border-radius:10px;
+    padding:12px 16px; font-size:.85rem; box-shadow:var(--card-shadow);
+  }
+  .cert-chip b{display:block; font-size:.88rem; margin-bottom:2px;}
+  .cert-chip span{color:var(--text-soft);}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-box{
+    background:linear-gradient(135deg, var(--accent-soft), transparent);
+    border:1px solid var(--border); border-radius:20px;
+    padding:48px 32px; text-align:center;
+  }
+  .contact-box h2{margin:0 0 10px;}
+  .contact-box p{color:var(--text-soft); margin-bottom:26px;}
+  footer{padding:32px 0; text-align:center; color:var(--text-soft); font-size:.85rem; border-top:1px solid var(--border);}
+
+  @media (max-width:760px){
+    .nav-links{
+      position:fixed; inset:64px 0 auto 0; background:var(--bg-alt);
+      flex-direction:column; padding:20px 24px; gap:16px; border-bottom:1px solid var(--border);
+      transform:translateY(-130%); transition:transform .25s ease;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .burger{display:block;}
+    .about-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Imen<span>.</span>Ferchichi</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Profil</a></li>
+      <li><a href="#skills">Compétences</a></li>
+      <li><a href="#experience">Expérience</a></li>
+      <li><a href="#projects">Projets</a></li>
+      <li><a href="#education">Formation</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeBtn" aria-label="Changer de thème">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Disponible pour de nouvelles opportunités</span>
+    <h1 class="name">Imen Ferchichi</h1>
+    <p class="role-line">Future Ingénieure <span id="role-word">Data Engineer</span></p>
+    <p class="hero-desc">
+      Diplômée en Télécommunications, actuellement en cycle d'ingénieur Software &amp; Data Engineering (cours du soir).
+      Passionnée par la donnée, le développement logiciel et l'infrastructure réseau — je conçois des solutions fiables,
+      du pipeline de données à l'application web.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:imenferchichi478@gmail.com">Me contacter</a>
+      <a class="btn btn-ghost" href="#projects">Voir mes projets</a>
+    </div>
+    <div class="social-row">
+      <a class="social-btn" href="https://www.linkedin.com/in/ferchichiimen/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+      </a>
+      <a class="social-btn" href="https://github.com/imenferchichi" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.08 1.84 2.82 1.31 3.51 1 .11-.78.42-1.31.77-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
+      </a>
+      <a class="social-btn" href="mailto:imenferchichi478@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M3 6l9 7 9-7M3 6h18v12H3V6z"/></svg>
+      </a>
+      <a class="social-btn" href="tel:+21628709140" aria-label="Téléphone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.22a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">Profil</span>
+      <h2 class="section-title">Qui suis-je</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          Titulaire d'une Licence en Télécommunications (ISTIC, Borj Cedria) et actuellement en cycle d'ingénieur
+          Software &amp; Data Engineering à Esprit. J'évolue avec aisance entre développement logiciel, gestion de
+          données (Stack ELK, bases de données SQL/NoSQL) et administration réseau — un profil polyvalent qui me
+          permet de m'adapter à des postes de Data Engineer, Software Engineer, DevOps ou Support IT.
+        </p>
+        <p>
+          Rigoureuse, curieuse et orientée résolution de problèmes, je souhaite mettre ces compétences au service
+          de projets techniques concrets, de la conception au déploiement.
+        </p>
+      </div>
+      <div class="stat-grid reveal">
+        <div class="stat-card"><div class="num">4</div><div class="lbl">Expériences professionnelles &amp; stages</div></div>
+        <div class="stat-card"><div class="num">15+</div><div class="lbl">Technologies maîtrisées</div></div>
+        <div class="stat-card"><div class="num">2</div><div class="lbl">Diplômes en Télécom / Ingénierie</div></div>
+        <div class="stat-card"><div class="num">4</div><div class="lbl">Domaines ciblés : Data, Dev, Ops, Support</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background:var(--bg-alt);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">Compétences</span>
+      <h2 class="section-title">Boîte à outils technique</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3>Langages de programmation</h3>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span>
+          <span class="chip">C</span><span class="chip">C++</span><span class="chip">C#</span><span class="chip">PHP</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Frameworks</h3>
+        <div class="chip-row">
+          <span class="chip">.NET</span><span class="chip">Spring Boot</span><span class="chip">Angular</span>
+          <span class="chip">Node.js</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Big Data, ETL &amp; Orchestration</h3>
+        <div class="chip-row">
+          <span class="chip">Apache Spark</span><span class="chip">Apache Kafka</span><span class="chip">Apache Airflow</span>
+          <span class="chip">Elasticsearch</span><span class="chip">Logstash</span><span class="chip">Kibana</span><span class="chip">SSIS</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Données, BI, MLOps &amp; ERP</h3>
+        <div class="chip-row">
+          <span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">SSMS</span>
+          <span class="chip">Power BI</span><span class="chip">MLflow</span><span class="chip">SAP</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Systèmes &amp; Réseaux</h3>
+        <div class="chip-row">
+          <span class="chip">Linux</span><span class="chip">Unix</span><span class="chip">VMware</span>
+          <span class="chip">Cisco</span><span class="chip">Wireshark</span><span class="chip">Suricata</span><span class="chip">PuTTY</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>DevOps &amp; Outils</h3>
+        <div class="chip-row">
+          <span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Jenkins</span>
+          <span class="chip">Git</span><span class="chip">GitHub / GitLab</span><span class="chip">Postman</span>
+          <span class="chip">UML</span><span class="chip">Scrum</span><span class="chip">Jira</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Langues</h3>
+        <div class="chip-row">
+          <span class="chip">Arabe — Maternelle</span><span class="chip">Français — B2</span>
+          <span class="chip">Anglais — B2</span><span class="chip">Italien — A2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">Parcours</span>
+      <h2 class="section-title">Expérience Professionnelle</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="tl-top">
+            <h3>Technicienne Support Informatique — Help Desk</h3>
+            <span class="tl-date">Déc. 2025 — Aujourd'hui</span>
+          </div>
+          <div class="tl-org">Winsoft Informatique</div>
+          <ul>
+            <li>Diagnostic et résolution des incidents matériels, logiciels et réseau (support niveau 1/2) ; assistance téléphonique et à distance.</li>
+            <li>Résolution des problèmes de connexion à Garage Plus et correction des erreurs SQL Server.</li>
+            <li>Configuration et administration des postes/serveurs, y compris les adresses IP.</li>
+            <li>Diagnostic réseau/imprimante/partage de fichiers ; sauvegarde et restauration des données.</li>
+            <li>Accompagnement et formation des clients sur Garage Plus et Commercial.</li>
+            <li>Maintenance/mises à jour logicielles ; gestion des tickets d'incidents.</li>
+            <li>Rédaction de procédures et documentation technique.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="tl-top">
+            <h3>Technicienne en Télécommunications</h3>
+            <span class="tl-date">Nov. 2023 — Oct. 2024</span>
+          </div>
+          <div class="tl-org">Almaviva, Charguia 2</div>
+          <ul>
+            <li>Suivi et gestion du cycle de vie des demandes de support technique via ticketing.</li>
+            <li>Analyse et diagnostic du trafic réseau avec Wireshark ; résolution d'incidents.</li>
+            <li>Connexion et administration à distance des équipements via PuTTY.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:48px;">
+      <span class="section-tag">Formation Pratique</span>
+      <h2 class="section-title">Stages</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <span class="tag-badge">PFE</span>
+          <div class="tl-top">
+            <h3>Stage de Fin d'Études</h3>
+            <span class="tl-date">Fév. — Mai 2023</span>
+          </div>
+          <div class="tl-org">SagemCom, Ben Arous</div>
+          <ul>
+            <li>Mise en place d'un SIEM sous Linux avec la stack ELK (Elasticsearch, Logstash, Kibana) pour la supervision en temps réel.</li>
+            <li>Collecte et centralisation des logs via Logstash.</li>
+            <li>Surveillance réseau et détection d'intrusions avec Suricata.</li>
+            <li>Suivi en temps réel et détection des incidents via Kibana.</li>
+            <li>Identification des comportements anormaux.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <span class="tag-badge">PFA</span>
+          <div class="tl-top">
+            <h3>Stage de Fin d'Année</h3>
+            <span class="tl-date">Juil. — Août 2022</span>
+          </div>
+          <div class="tl-org">CNRPS, Direction Informatique</div>
+          <ul>
+            <li>Configuration de base d'un switch/routeur Cisco (VLAN, IP) ; sécurisation des accès (console, Telnet, SSH).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="background:var(--bg-alt);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">Portfolio</span>
+      <h2 class="section-title">Projets</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <h3>StreetLeague — Application de gestion de projets d'intégration</h3>
+        <p>Application web avec partie back-end Spring Boot et front-end Angular, intégrant des composants IA et une chaîne DevOps complète.</p>
+        <div class="chip-row"><span class="chip">Spring Boot</span><span class="chip">Angular</span><span class="chip">IA</span><span class="chip">Docker</span><span class="chip">Jenkins</span><span class="chip">Kubernetes</span></div>
+      </div>
+      <div class="project-card reveal">
+        <h3>Plateforme de gestion d'événements sportifs</h3>
+        <p>Application desktop de gestion d'événements avec persistance des données.</p>
+        <div class="chip-row"><span class="chip">JavaFX</span><span class="chip">MySQL</span></div>
+      </div>
+      <div class="project-card reveal">
+        <h3>SI centralisé de gestion des logs</h3>
+        <p>Système de collecte, indexation et visualisation de logs à grande échelle.</p>
+        <div class="chip-row"><span class="chip">Linux</span><span class="chip">ELK Stack</span><span class="chip">Postfix</span></div>
+      </div>
+      <div class="project-card reveal">
+        <h3>Configuration réseau Cisco</h3>
+        <p>Configuration et sécurisation d'un switch/routeur (VLAN, IP, supervision).</p>
+        <div class="chip-row"><span class="chip">Cisco</span><span class="chip">VLAN</span><span class="chip">Wireshark</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">Parcours académique</span>
+      <h2 class="section-title">Formation</h2>
+    </div>
+    <div class="edu-list">
+      <div class="edu-item reveal">
+        <div>
+          <h3>Cycle d'Ingénieur en Software &amp; Data Engineering</h3>
+          <p>Esprit, Charguia 2 — cours du soir</p>
+        </div>
+        <span class="edu-date">2023 — En cours</span>
+      </div>
+      <div class="edu-item reveal">
+        <div>
+          <h3>Licence en Télécommunications</h3>
+          <p>ISTIC, Borj Cedria</p>
+        </div>
+        <span class="edu-date">2019 — 2023</span>
+      </div>
+      <div class="edu-item reveal">
+        <div>
+          <h3>Baccalauréat Sciences Expérimentales</h3>
+          <p>Lycée 20 Mars, Le Kef</p>
+        </div>
+        <span class="edu-date">2018 — 2019</span>
+      </div>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:44px;">
+      <span class="section-tag">Certifications</span>
+      <h2 class="section-title">Certificats</h2>
+    </div>
+    <div class="cert-row reveal">
+      <div class="cert-chip"><b>Certificat JobSearch Technique</b><span>MedSirat — 2020</span></div>
+      <div class="cert-chip"><b>Certificat Premiers Secours</b><span>Croissant Rouge — 2018</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <h2>Travaillons ensemble</h2>
+      <p>Ouverte aux opportunités en Data Engineering, développement logiciel, DevOps et support IT.</p>
+      <div class="social-row" style="justify-content:center;">
+        <a class="social-btn" href="https://www.linkedin.com/in/ferchichiimen/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a class="social-btn" href="https://github.com/imenferchichi" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.08 1.84 2.82 1.31 3.51 1 .11-.78.42-1.31.77-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
+        </a>
+        <a class="social-btn" href="mailto:imenferchichi478@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l9 7 9-7M3 6h18v12H3V6z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © <span id="year"></span> Imen Ferchichi — Ariana, Tunisie
+  </div>
+</footer>
+
+<script>
+  // Theme toggle with persistence
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const saved = localStorage.getItem('theme');
+  if(saved) root.setAttribute('data-theme', saved);
+  themeBtn.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme') === 'dark' ? 'light' :
+                    (root.getAttribute('data-theme') === 'light' ? 'dark' :
+                    (matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark'));
+    root.setAttribute('data-theme', current);
+    localStorage.setItem('theme', current);
+  });
+
+  // Mobile nav
+  const burger = document.getElementById('burgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Rotating role word
+  const roles = ["Data Engineer", "Software Engineer", "DevOps Engineer", "IT Support Specialist"];
+  const roleEl = document.getElementById('role-word');
+  let ri = 0, ci = roles[0].length, deleting = false;
+  function tick(){
+    const word = roles[ri];
+    roleEl.textContent = word.slice(0, ci);
+    if(!deleting){
+      if(ci < word.length){ ci++; setTimeout(tick, 70); }
+      else { deleting = true; setTimeout(tick, 1400); }
+    } else {
+      if(ci > 0){ ci--; setTimeout(tick, 35); }
+      else { deleting = false; ri = (ri + 1) % roles.length; setTimeout(tick, 250); }
+    }
+  }
+  setTimeout(tick, 900);
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
