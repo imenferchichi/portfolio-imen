@@ -196,6 +196,8 @@
   .project-card:hover{transform:translateY(-4px); border-color:var(--accent);}
   .project-card h3{margin:0; font-size:1.02rem;}
   .project-card p{margin:0; color:var(--text-soft); font-size:.88rem; flex-grow:1;}
+  .project-link{color:var(--accent); font-size:.88rem; font-weight:600; text-decoration:none;}
+  .project-link:hover{text-decoration:underline;}
 
   /* ---------- EDUCATION / CERTS ---------- */
   .edu-list{display:flex; flex-direction:column; gap:16px;}
@@ -471,6 +473,23 @@
       <h2 class="section-title">Projets</h2>
     </div>
     <div class="projects-grid">
+      <div class="project-card reveal">
+        <h3>SmartLib — Gestion de bibliothèques avec IA</h3>
+        <p>Projet d'équipe (5 personnes). Responsable du module Réclamations : API REST, interfaces lecteur et administrateur, classification automatique du type et de la priorité (TF-IDF + Naive Bayes).</p>
+        <div class="chip-row"><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">scikit-learn</span></div>
+      </div>
+      <div class="project-card reveal">
+        <h3>DW_COSMETICS — Data warehouse &amp; prédiction des ventes</h3>
+        <p>Entrepôt de données SQL Server et rapport Power BI sur la chaîne d'approvisionnement d'une entreprise de cosmétiques ; prévision des ventes, segmentation des magasins, détection d'anomalies et tableau de bord Streamlit.</p>
+        <div class="chip-row"><span class="chip">SQL Server</span><span class="chip">Power BI</span><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">Streamlit</span></div>
+        <a class="project-link" href="https://github.com/imenferchichi/data-warehouse-prediction-ventes" target="_blank" rel="noopener" aria-label="Voir le code de DW_COSMETICS sur GitHub">Voir le code →</a>
+      </div>
+      <div class="project-card reveal">
+        <h3>Prédiction du churn client — Pipeline MLOps</h3>
+        <p>Du nettoyage des données au déploiement : modèle Random Forest, pipeline orchestré avec Prefect, suivi des expériences avec MLflow et API de prédiction FastAPI conteneurisée.</p>
+        <div class="chip-row"><span class="chip">scikit-learn</span><span class="chip">Prefect</span><span class="chip">MLflow</span><span class="chip">FastAPI</span><span class="chip">Docker</span></div>
+        <a class="project-link" href="https://github.com/imenferchichi/ml_project" target="_blank" rel="noopener" aria-label="Voir le code de Prédiction du churn client sur GitHub">Voir le code →</a>
+      </div>
       <div class="project-card reveal">
         <h3>StreetLeague — Application de gestion de projets d'intégration</h3>
         <p>Application web avec partie back-end Spring Boot et front-end Angular, intégrant des composants IA et une chaîne DevOps complète.</p>
